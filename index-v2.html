@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Letters Fun A–O — Version 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#23204a; --muted:#6b6890; --coral:#ff6b4a; --amber:#ffb703;
+    --green:#2fbf71; --blue:#2e86de; --violet:#7c5cff; --pink:#ef476f;
+    --glass:rgba(255,255,255,.92); --line:rgba(35,32,74,.12);
+    --shadow:0 24px 50px -18px rgba(24,18,80,.45), 0 4px 14px rgba(24,18,80,.12);
+    --btn-shadow:0 6px 0 rgba(35,32,74,.9);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);
+    min-height:100dvh;overflow-x:hidden;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(255,183,3,.55), transparent 60%),
+      radial-gradient(820px 560px at -10% 15%, rgba(239,71,111,.45), transparent 60%),
+      radial-gradient(760px 620px at 50% 115%, rgba(47,191,113,.4), transparent 62%),
+      linear-gradient(160deg,#3b2fb8 0%,#5b3df0 38%,#2e86de 78%,#19b5c9 100%);
+    background-attachment:fixed;
+    padding:16px 14px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),20px);
+  }
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  button:focus-visible{outline:4px solid var(--amber);outline-offset:2px}
+
+  /* floating background letters */
+  .bg-letters{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .bg-letters span{
+    position:absolute;font-family:"Fredoka",sans-serif;font-weight:700;color:#fff;
+    opacity:.14;line-height:1;animation:drift 9s ease-in-out infinite alternate;
+    text-shadow:0 6px 24px rgba(0,0,0,.25);
+  }
+  @keyframes drift{from{transform:translateY(-14px) rotate(-7deg)}to{transform:translateY(20px) rotate(8deg)}}
+  .bg-dots{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:radial-gradient(rgba(255,255,255,.5) 1.6px,transparent 1.7px);
+    background-size:34px 34px;}
+
+  .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:10px;min-height:52px;margin-bottom:12px}
+  .pill{
+    border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.18);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    color:#fff;border-radius:999px;font-weight:900;font-size:16px;
+    padding:10px 18px;min-height:48px;box-shadow:0 6px 16px rgba(20,14,70,.25);
+    transition:transform .12s,background .15s;white-space:nowrap;
+  }
+  .pill:hover{background:rgba(255,255,255,.3)}
+  .pill:active{transform:translateY(2px) scale(.97)}
+  .pill.icon{width:52px;padding:10px 0;font-size:22px;text-align:center;flex:0 0 auto}
+  .hidden{display:none!important}
+  .progress-wrap{flex:1;min-width:60px}
+  .progress-track{height:16px;border-radius:999px;background:rgba(255,255,255,.25);
+    border:2px solid rgba(255,255,255,.55);overflow:hidden;box-shadow:inset 0 2px 5px rgba(20,14,70,.3)}
+  .progress-fill{height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--amber),#ff8a3d,var(--pink));
+    transition:width .55s cubic-bezier(.34,1.4,.64,1)}
+  .score{color:#fff;font-family:"Fredoka",sans-serif;font-weight:700;font-size:20px;
+    text-shadow:0 2px 8px rgba(20,14,70,.5);white-space:nowrap}
+
+  /* main glass card */
+  .card{
+    background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:2px solid rgba(255,255,255,.8);border-radius:34px;
+    padding:28px 22px 32px;text-align:center;box-shadow:var(--shadow);
+  }
+  .card.enter{animation:screenIn .45s cubic-bezier(.22,1.2,.36,1)}
+  @keyframes screenIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+
+  h1.title{font-family:"Fredoka",sans-serif;font-size:clamp(46px,12vw,74px);margin:4px 0 2px;
+    font-weight:700;letter-spacing:1px;line-height:1.02}
+  h1.title span{display:inline-block;animation:letterBob 2.6s ease-in-out infinite}
+  @keyframes letterBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .subtitle{font-size:clamp(18px,5vw,22px);font-weight:800;margin:6px 0 20px;color:var(--muted)}
+  .version-badge{display:inline-block;margin:10px auto 2px;padding:7px 20px;border-radius:999px;
+    border:3px solid rgba(35,32,74,.9);background:linear-gradient(135deg,var(--amber),var(--coral));
+    color:#fff;font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;letter-spacing:2px;
+    box-shadow:0 4px 0 rgba(35,32,74,.9);transform:rotate(-2deg);text-shadow:0 1px 3px rgba(35,32,74,.35)}
+  h2.game-title{font-family:"Fredoka",sans-serif;font-size:clamp(27px,7vw,38px);margin:0 0 4px;font-weight:700}
+  .progress-label{font-size:16px;font-weight:900;color:var(--muted);margin:2px 0 8px;
+    letter-spacing:.4px;text-transform:uppercase}
+
+  /* mascot + feedback */
+  .mascot{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto 4px;max-width:460px}
+  .mascot .face{font-size:46px;line-height:1;flex:0 0 auto;filter:drop-shadow(0 4px 6px rgba(35,32,74,.25))}
+  .mascot .face.react{animation:react .55s cubic-bezier(.34,1.6,.64,1)}
+  @keyframes react{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.3) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
+  .bubble{position:relative;background:#fff;border:2.5px solid var(--line);border-radius:18px;
+    padding:9px 16px;font-weight:900;font-size:17px;box-shadow:0 6px 14px rgba(35,32,74,.1);text-align:left}
+  .bubble:before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#fff;
+    border-left:2.5px solid var(--line);border-bottom:2.5px solid var(--line);
+    transform:translateY(-50%) rotate(45deg);border-bottom-left-radius:4px}
+
+  /* home hero tiles */
+  .hero-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:470px;margin:18px auto 6px}
+  .hero-tile{aspect-ratio:1;border-radius:16px;border:3px solid rgba(35,32,74,.85);
+    display:flex;align-items:center;justify-content:center;user-select:none;
+    font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(22px,6.5vw,34px);
+    box-shadow:0 5px 0 rgba(35,32,74,.85);transition:transform .15s}
+  button.hero-tile{padding:0}
+  button.hero-tile:hover{transform:translateY(-4px) rotate(-2deg)}
+  button.hero-tile:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(35,32,74,.85)}
+  .hero-note{font-weight:800;color:var(--muted);font-size:15px;margin:10px 0 0}
+
+  .cta{
+    display:block;width:100%;max-width:470px;margin:20px auto 4px;border:3px solid rgba(35,32,74,.9);
+    border-radius:24px;padding:18px 16px;color:#fff;
+    background:linear-gradient(135deg,var(--coral),var(--pink));
+    font-family:"Fredoka",sans-serif;font-size:clamp(24px,6.5vw,31px);font-weight:700;letter-spacing:.5px;
+    box-shadow:var(--btn-shadow),0 16px 30px -10px rgba(239,71,111,.65);
+    transition:transform .12s,box-shadow .12s,filter .15s;
+  }
+  .cta:hover{filter:brightness(1.06);transform:translateY(-2px)}
+  .cta:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(35,32,74,.9)}
+
+  /* game menu cards */
+  .game-card{
+    display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+    border:3px solid rgba(35,32,74,.9);border-radius:24px;padding:16px 18px;margin:0 0 14px;
+    box-shadow:0 6px 0 rgba(35,32,74,.9);min-height:84px;
+    transition:transform .14s,box-shadow .14s,filter .15s;
+  }
+  .game-card:hover{transform:translateY(-3px);filter:brightness(1.04);box-shadow:0 9px 0 rgba(35,32,74,.9)}
+  .game-card:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(35,32,74,.9)}
+  .game-card .icon{flex:0 0 auto;width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.75);
+    border:2.5px solid rgba(35,32,74,.25);display:flex;align-items:center;justify-content:center;font-size:34px}
+  .game-card .name{font-family:"Fredoka",sans-serif;font-size:clamp(21px,5.6vw,26px);font-weight:700;line-height:1.1}
+  .game-card .desc{font-size:15.5px;font-weight:800;color:rgba(35,32,74,.68);margin-top:3px;line-height:1.3}
+  .game-card .go{margin-left:auto;flex:0 0 auto;width:40px;height:40px;border-radius:50%;
+    background:rgba(255,255,255,.8);border:2.5px solid rgba(35,32,74,.35);
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
+
+  /* shared game pieces */
+  .speaker{
+    border:3px solid rgba(35,32,74,.9);background:linear-gradient(180deg,#fff,#ffe9c9);
+    border-radius:999px;width:92px;height:56px;font-size:28px;box-shadow:0 5px 0 rgba(35,32,74,.9);
+    margin:10px auto 16px;display:block;transition:transform .12s,box-shadow .12s;
+  }
+  .speaker:hover{transform:translateY(-2px)}
+  .speaker:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(35,32,74,.9)}
+  .speaker.pulse{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 5px 0 rgba(35,32,74,.9),0 0 0 0 rgba(255,183,3,.55)}
+    50%{box-shadow:0 5px 0 rgba(35,32,74,.9),0 0 0 14px rgba(255,183,3,0)}}
+
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:520px;margin:0 auto}
+  .tile{
+    border:3px solid rgba(35,32,74,.9);border-radius:18px;aspect-ratio:1;
+    font-family:"Fredoka",sans-serif;font-size:clamp(26px,8vw,40px);font-weight:700;
+    display:flex;align-items:center;justify-content:center;min-height:56px;user-select:none;
+    box-shadow:0 5px 0 rgba(35,32,74,.9);transition:transform .13s,box-shadow .13s,filter .13s;
+  }
+  .tile:hover{transform:translateY(-3px);filter:brightness(1.05)}
+  .tile:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(35,32,74,.9)}
+  .tile.gone{visibility:hidden}
+
+  .choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+  .choice{
+    width:96px;height:96px;border:3.5px solid rgba(35,32,74,.9);border-radius:22px;
+    font-family:"Fredoka",sans-serif;font-size:48px;font-weight:700;
+    box-shadow:0 6px 0 rgba(35,32,74,.9);user-select:none;touch-action:none;
+    transition:transform .13s,box-shadow .13s,filter .13s;
+  }
+  .choice:hover{transform:translateY(-3px) rotate(-1.5deg);filter:brightness(1.05)}
+  .choice:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(35,32,74,.9)}
+  .choice.correct{background:linear-gradient(180deg,#8bf0ae,#2fbf71)!important;color:#fff}
+
+  .big-emoji{font-size:clamp(88px,25vw,132px);line-height:1.15;filter:drop-shadow(0 10px 16px rgba(35,32,74,.22))}
+  .word-line{font-family:"Fredoka",sans-serif;font-size:clamp(29px,8vw,42px);font-weight:700;
+    letter-spacing:1.5px;min-height:54px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px}
+  .frame{
+    border:4px dashed var(--coral);border-radius:26px;
+    background:linear-gradient(180deg,#fff7ea,#ffeedd);
+    padding:20px 12px 16px;margin:8px auto 4px;max-width:440px;
+    transition:background .2s,border-color .2s,transform .2s;
+    box-shadow:inset 0 3px 10px rgba(224,101,58,.12);
+  }
+  .frame.over{background:#ffe3b8;border-color:var(--ink);transform:scale(1.025)}
+  .frame .slot{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:60px;height:60px;border:4px dashed #b7b2d9;border-radius:15px;
+    background:#fff;vertical-align:middle;margin-right:5px;font-size:39px;font-weight:700;color:#b7b2d9;
+  }
+  .frame .slot.filled{border-style:solid;border-color:rgba(35,32,74,.9);color:var(--ink);
+    background:linear-gradient(180deg,#c9f7d6,#8bf0ae)}
+  .hint{font-size:17px;color:var(--muted);font-weight:800;margin:14px 0 0}
+
+  canvas.trace{
+    width:min(80vw,350px);height:min(80vw,350px);border:3.5px solid rgba(35,32,74,.9);
+    border-radius:26px;background:
+      radial-gradient(circle at 20% 15%,rgba(255,183,3,.14),transparent 45%),#fff;
+    touch-action:none;display:block;margin:14px auto 6px;
+    box-shadow:0 8px 0 rgba(35,32,74,.85),0 20px 34px -16px rgba(35,32,74,.4);
+  }
+  .row-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .pill-btn{
+    border:3px solid rgba(35,32,74,.9);border-radius:999px;padding:12px 30px;
+    font-family:"Fredoka",sans-serif;font-size:21px;font-weight:700;
+    box-shadow:0 5px 0 rgba(35,32,74,.9);min-height:56px;background:#fff;
+    transition:transform .12s,box-shadow .12s,filter .15s;
+  }
+  .pill-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  .pill-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(35,32,74,.9)}
+  .pill-btn.green{background:linear-gradient(180deg,#8bf0ae,#2fbf71);color:#fff}
+  .pill-btn.blue{background:linear-gradient(180deg,#bde3ff,#7cc4ff)}
+
+  .worm{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 8px;margin:30px 2px 10px}
+  .worm .seg{
+    width:min(15.5vw,76px);height:min(15.5vw,76px);margin:0 auto;
+    border:3.5px solid rgba(35,32,74,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:"Fredoka",sans-serif;font-size:clamp(22px,6.5vw,33px);font-weight:700;position:relative;
+    box-shadow:0 4px 0 rgba(35,32,74,.85);transition:opacity .3s,background .3s;
+  }
+  .worm .seg.current{background:linear-gradient(180deg,#ffe066,var(--amber))!important;
+    box-shadow:0 0 0 4px #fff,0 0 0 9px var(--coral),0 10px 20px rgba(255,140,0,.45);z-index:1}
+  .worm .seg.done{opacity:.42}
+  .worm .seg .face{position:absolute;top:-28px;font-size:27px;animation:letterBob 1.8s ease-in-out infinite}
+  .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:24px;max-width:520px;margin-left:auto;margin-right:auto}
+  .key{
+    border:3px solid rgba(35,32,74,.9);border-radius:15px;background:#fff;min-height:58px;
+    font-family:"Fredoka",sans-serif;font-size:26px;font-weight:700;
+    box-shadow:0 4px 0 rgba(35,32,74,.9);user-select:none;transition:transform .12s,box-shadow .12s,opacity .25s;
+  }
+  .key:hover{transform:translateY(-2px)}
+  .key:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(35,32,74,.9)}
+  .key.used{opacity:.25;box-shadow:none;pointer-events:none}
+
+  .done-emoji{font-size:clamp(70px,19vw,100px);line-height:1.2}
+  .done-title{font-family:"Fredoka",sans-serif;font-size:clamp(36px,10vw,54px);font-weight:700;margin:6px 0}
+  .stars-row{font-size:34px;letter-spacing:6px;margin:4px 0 2px}
+
+  .drag-clone{
+    position:fixed;z-index:50;pointer-events:none;display:flex;align-items:center;justify-content:center;
+    border:3.5px solid rgba(35,32,74,.9);border-radius:22px;font-family:"Fredoka",sans-serif;font-weight:700;
+    transform:translate(-50%,-58%) scale(1.1) rotate(-3deg);
+    box-shadow:0 18px 30px rgba(20,14,70,.35);
+  }
+  .burst{position:fixed;z-index:45;pointer-events:none}
+  .burst i{position:absolute;font-style:normal;transform:translate(-50%,-50%);
+    animation:burstFly .85s cubic-bezier(.17,.84,.44,1) forwards}
+  @keyframes burstFly{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.4) rotate(160deg);opacity:0}}
+
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .shake{animation:shake .32s ease 2}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .pop{animation:pop .42s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+  .bounce{display:inline-block;animation:bounce .7s ease infinite}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+  .confetti i{position:absolute;top:-44px;font-style:normal;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(112dvh) rotate(340deg)}}
+
+  @media (max-width:420px){
+    .card{padding:22px 14px 26px;border-radius:28px}
+    .choice{width:84px;height:84px;font-size:42px}
+    .game-card{gap:12px;padding:14px}
+    .game-card .icon{width:52px;height:52px;font-size:29px}
+    .score{font-size:17px}
+    .pill{padding:9px 13px;font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bounce,.confetti i,.bg-letters span,h1.title span,.worm .seg .face,.speaker.pulse{animation:none}
+    .shake,.pop,.card.enter,.mascot .face.react{animation-duration:.01s}
+    .progress-fill{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg-dots" aria-hidden="true"></div>
+<div class="bg-letters" aria-hidden="true">
+  <span style="left:4%;top:6%;font-size:88px">A</span>
+  <span style="left:86%;top:4%;font-size:72px;animation-delay:-2s">B</span>
+  <span style="left:12%;top:34%;font-size:60px;animation-delay:-4s">C</span>
+  <span style="left:90%;top:38%;font-size:96px;animation-delay:-1s">D</span>
+  <span style="left:3%;top:66%;font-size:76px;animation-delay:-3s">E</span>
+  <span style="left:88%;top:72%;font-size:64px;animation-delay:-5s">F</span>
+  <span style="left:22%;top:88%;font-size:58px;animation-delay:-2.5s">G</span>
+  <span style="left:70%;top:90%;font-size:80px;animation-delay:-.5s">H</span>
+  <span style="left:46%;top:2%;font-size:54px;animation-delay:-3.5s">K</span>
+  <span style="left:64%;top:20%;font-size:48px;animation-delay:-6s">M</span>
+  <span style="left:30%;top:16%;font-size:44px;animation-delay:-1.5s">O</span>
+  <span style="left:78%;top:56%;font-size:52px;animation-delay:-4.5s">J</span>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <button class="pill hidden" id="backBtn" type="button">⬅ Games</button>
+    <div class="progress-wrap hidden" id="progressWrap" aria-hidden="true">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="score hidden" id="score">⭐ 0 / 15</div>
+    <button class="pill icon" id="soundBtn" type="button" aria-label="Turn sound off" title="Sound on/off">🔊</button>
+  </div>
+
+  <!-- Static first paint: replaced by JS as soon as it runs, so the page is never blank -->
+  <main class="card" id="app">
+    <div style="font-size:56px">🦉</div>
+    <div><span class="version-badge">⭐ VERSION 2 ⭐</span></div>
+    <h1 class="title"><span style="color:#ff6b4a">L</span><span style="color:#ffb703">e</span><span style="color:#2fbf71">t</span><span style="color:#2e86de">t</span><span style="color:#7c5cff">e</span><span style="color:#ef476f">r</span><span>&nbsp;</span><span style="color:#ff6b4a">F</span><span style="color:#ffb703">u</span><span style="color:#2fbf71">n</span><span>&nbsp;</span><span style="color:#ef476f">2</span></h1>
+    <p class="subtitle">✨ The new version! Learn the English letters A to O!</p>
+    <p class="hero-note">Loading the games… 🎮</p>
+  </main>
+</div>
+
+<script>
+"use strict";
+var LETTERS = [
+  { l:"A", word:"Apple",    emoji:"🍎" },
+  { l:"B", word:"Ball",     emoji:"⚽" },
+  { l:"C", word:"Cat",      emoji:"🐱" },
+  { l:"D", word:"Dog",      emoji:"🐶" },
+  { l:"E", word:"Elephant", emoji:"🐘" },
+  { l:"F", word:"Fish",     emoji:"🐟" },
+  { l:"G", word:"Grapes",   emoji:"🍇" },
+  { l:"H", word:"Hat",      emoji:"🎩" },
+  { l:"I", word:"Ice cream",emoji:"🍦" },
+  { l:"J", word:"Juice",    emoji:"🧃" },
+  { l:"K", word:"Kite",     emoji:"🪁" },
+  { l:"L", word:"Lion",     emoji:"🦁" },
+  { l:"M", word:"Monkey",   emoji:"🐵" },
+  { l:"N", word:"Nose",     emoji:"👃" },
+  { l:"O", word:"Orange",   emoji:"🍊" }
+];
+var PASTELS = ["#a8b8ff","#f2f7a1","#ffb3e8","#a8f0c0","#ffd9a8","#ffb3c2","#a8f0e8","#d3b3ff","#c0f0a8","#a8dcff","#ffe8a8","#ffc2a8","#b8ffd9","#ffa8d9","#c2e8ff"];
+var PRAISE = ["Great job! 🌟","Wow, well done! 🎉","Super! Keep going! 🚀","Yes! That's right! ⭐","Amazing! 💪","Brilliant! 🏅"];
+var ENCOURAGE = ["Try again, you can do it! 💪","Almost! Have another go! 🌈","Good try! Try once more! 🍀","You can do it! 💛"];
+var app = document.getElementById("app");
+var backBtn = document.getElementById("backBtn");
+var scoreEl = document.getElementById("score");
+var progressWrap = document.getElementById("progressWrap");
+var progressFill = document.getElementById("progressFill");
+var soundBtn = document.getElementById("soundBtn");
+var timers = [];
+var currentGame = null;
+var soundOn = true;
+var praiseIdx = 0, encourageIdx = 0;
+
+function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* render with a smooth screen transition */
+function render(html) {
+  app.innerHTML = html;
+  app.classList.remove("enter");
+  void app.offsetWidth;
+  app.classList.add("enter");
+  window.scrollTo(0, 0);
+}
+function setScore(n, total) {
+  total = total || 15;
+  scoreEl.textContent = "⭐ " + n + " / " + total;
+  scoreEl.classList.remove("hidden");
+  progressWrap.classList.remove("hidden");
+  progressFill.style.width = Math.round((n / total) * 100) + "%";
+}
+function showBack(label, fn) {
+  backBtn.textContent = label;
+  backBtn.classList.remove("hidden");
+  backBtn.onclick = function () { stopSpeak(); clearTimers(); document.onkeydown = null; fn(); };
+}
+function hideChrome() {
+  backBtn.classList.add("hidden");
+  scoreEl.classList.add("hidden");
+  progressWrap.classList.add("hidden");
+}
+
+/* mascot feedback bubble (present in every game screen) */
+function mascotHTML(msg) {
+  return '<div class="mascot"><div class="face" id="mascotFace">🦉</div>' +
+         '<div class="bubble" id="mascotMsg">' + msg + '</div></div>';
+}
+function mascotSay(msg, face) {
+  var m = document.getElementById("mascotMsg");
+  var f = document.getElementById("mascotFace");
+  if (m) m.textContent = msg;
+  if (f) {
+    if (face) f.textContent = face;
+    f.classList.remove("react"); void f.offsetWidth; f.classList.add("react");
+  }
+}
+function praise(el) {
+  mascotSay(PRAISE[praiseIdx++ % PRAISE.length], "🦉");
+  chime();
+  if (el) burst(el);
+}
+function encourage() {
+  mascotSay(ENCOURAGE[encourageIdx++ % ENCOURAGE.length], "🦉");
+  softBuzz();
+}
+
+/* ---------- sound: speech + tiny synth effects ---------- */
+var voice = null;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return;
+  var vs = speechSynthesis.getVoices();
+  voice = vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0]
+       || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+}
+if ("speechSynthesis" in window) {
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function speak(text) {
+  if (!soundOn || !("speechSynthesis" in window)) return;
+  try {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    if (voice) u.voice = voice;
+    u.rate = 0.82; u.pitch = 1.1;
+    speechSynthesis.speak(u);
+  } catch (e) { /* no voice available */ }
+}
+function stopSpeak() {
+  if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (e) {} }
+}
+var audioCtx = null;
+function tone(freq, start, dur, type, vol) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var t = audioCtx.currentTime + start;
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) { /* audio unavailable */ }
+}
+function chime() { tone(659, 0, .22); tone(880, .1, .3); tone(1318, .2, .38, "sine", .09); }
+function softBuzz() { tone(196, 0, .22, "triangle", .07); }
+function popSound() { tone(520, 0, .12, "triangle", .1); }
+soundBtn.onclick = function () {
+  soundOn = !soundOn;
+  soundBtn.textContent = soundOn ? "🔊" : "🔇";
+  soundBtn.setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on");
+  if (!soundOn) stopSpeak(); else popSound();
+};
+
+/* ---------- celebration ---------- */
+function burst(el) {
+  var r = el.getBoundingClientRect();
+  var box = document.createElement("div");
+  box.className = "burst";
+  box.style.left = (r.left + r.width / 2) + "px";
+  box.style.top = (r.top + r.height / 2) + "px";
+  var bits = ["⭐","✨","🌟","💛","🎈"];
+  for (var i = 0; i < 14; i++) {
+    var s = document.createElement("i");
+    var ang = (i / 14) * Math.PI * 2;
+    var dist = 62 + Math.random() * 58;
+    s.textContent = bits[i % bits.length];
+    s.style.fontSize = (16 + Math.random() * 16) + "px";
+    s.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+    s.style.setProperty("--dy", Math.sin(ang) * dist - 26 + "px");
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 950);
+}
+function confetti() {
+  var box = document.createElement("div");
+  box.className = "confetti";
+  var bits = ["⭐","🎉","🌟","🎈","✨","🏆","💛"];
+  for (var i = 0; i < 48; i++) {
+    var s = document.createElement("i");
+    s.textContent = bits[i % bits.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (20 + Math.random() * 28) + "px";
+    s.style.animationDuration = (2.2 + Math.random() * 1.9) + "s";
+    s.style.animationDelay = (Math.random() * 0.7) + "s";
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 5600);
+}
+function completion(replayFn) {
+  clearTimers();
+  document.onkeydown = null;
+  setScore(15, 15);
+  render(
+    '<div class="done-emoji"><span class="bounce">🏆</span></div>' +
+    '<div class="stars-row">⭐⭐⭐</div>' +
+    '<div class="done-title">Great job!</div>' +
+    '<p class="subtitle">You finished all the letters A to O! 🎉</p>' +
+    mascotHTML("I'm so proud of you! 🦉💛") +
+    '<div class="row-btns">' +
+      '<button class="pill-btn green" id="againBtn" type="button">▶ Play again</button>' +
+      '<button class="pill-btn blue" id="gamesBtn" type="button">🎮 Games</button>' +
+    '</div>');
+  confetti();
+  chime(); tone(1046, .35, .5, "sine", .1);
+  speak("Great job!");
+  document.getElementById("againBtn").onclick = function () { clearTimers(); replayFn(); };
+  document.getElementById("gamesBtn").onclick = function () { clearTimers(); showMenu(); };
+}
+function shakeEl(el) {
+  if (!el) return;
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+}
+
+/* ---------- home & menu ---------- */
+function showHome() {
+  currentGame = null;
+  hideChrome();
+  var colors = ["#ff6b4a","#ffb703","#2fbf71","#2e86de","#7c5cff","#ef476f","#00a8a8","#ff6b4a","#ffb703","#2fbf71","#2e86de"];
+  var title = "Letter Fun 2".split("").map(function (c, i) {
+    return c === " " ? "<span>&nbsp;</span>"
+      : '<span style="color:' + colors[i % colors.length] + ';animation-delay:' + (i * 0.12) + 's">' + c + "</span>";
+  }).join("");
+  render(
+    '<div style="font-size:58px;line-height:1"><span class="bounce">🦉</span></div>' +
+    '<div><span class="version-badge">⭐ VERSION 2 ⭐</span></div>' +
+    '<h1 class="title">' + title + '</h1>' +
+    '<p class="subtitle">✨ The new version! Learn the English letters A to O!</p>' +
+    '<div class="hero-tiles">' +
+      LETTERS.map(function (item, i) {
+        return '<button class="hero-tile" type="button" data-letter="' + item.l +
+          '" aria-label="Hear the letter ' + item.l + '" style="background:' + PASTELS[i] + '">' + item.l + '</button>';
+      }).join("") +
+    '</div>' +
+    '<p class="hero-note">👆 Tap a letter to hear it!</p>' +
+    '<button class="cta" id="playBtn" type="button">🎮 Play the games!</button>');
+  Array.prototype.forEach.call(app.querySelectorAll(".hero-tile"), function (tile) {
+    tile.onclick = function () {
+      var item = LETTERS.filter(function (x) { return x.l === tile.getAttribute("data-letter"); })[0];
+      popSound();
+      burst(tile);
+      tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop");
+      speak(item.l + ". " + item.l + " is for " + item.word + ".");
+    };
+  });
+  document.getElementById("playBtn").onclick = function () { popSound(); showMenu(); };
+}
+
+var GAMES = [
+  { id:"frame",  emoji:"🖼️", name:"Fill the Frame",   desc:"Drag the missing letter into the picture frame", color:"#ffd9a8", start:startFrame },
+  { id:"which",  emoji:"🍎", name:"Which Letter?",    desc:"Look at the picture — which letter does it start with?", color:"#ffb3c2", start:startWhich },
+  { id:"trace",  emoji:"✏️", name:"Trace the Letter", desc:"Draw over the dotted letter with your finger", color:"#a8f0c0", start:startTrace },
+  { id:"worm",   emoji:"🐛", name:"Letter Worm",      desc:"Feed the worm by tapping the letters A to O in order", color:"#c0f0a8", start:startWorm },
+  { id:"listen", emoji:"👂", name:"Listen and Tap",   desc:"Listen carefully, then tap the letter you hear", color:"#a8dcff", start:startListen }
+];
+
+function showMenu() {
+  currentGame = null;
+  scoreEl.classList.add("hidden");
+  progressWrap.classList.add("hidden");
+  showBack("⬅ Home", showHome);
+  render(
+    '<h2 class="game-title">🎮 Pick a game!</h2>' +
+    '<p class="subtitle">Five fun ways to learn A to O</p>' +
+    GAMES.map(function (g) {
+      return '<button class="game-card" type="button" data-game="' + g.id + '" style="background:' + g.color + '">' +
+        '<span class="icon">' + g.emoji + '</span>' +
+        '<span><span class="name">' + g.name + '</span><div class="desc">' + g.desc + '</div></span>' +
+        '<span class="go">▶</span></button>';
+    }).join(""));
+  Array.prototype.forEach.call(app.querySelectorAll("[data-game]"), function (btn) {
+    btn.onclick = function () {
+      var g = GAMES.filter(function (x) { return x.id === btn.getAttribute("data-game"); })[0];
+      clearTimers();
+      popSound();
+      showBack("⬅ Games", showMenu);
+      g.start();
+    };
+  });
+}
+
+/* ---------- 1. Fill the Frame ---------- */
+function startFrame() {
+  currentGame = "frame";
+  var queue = shuffle(LETTERS);
+  var idx = 0, score = 0, busy = false;
+  setScore(0);
+
+  function round() {
+    if (idx >= queue.length) { completion(startFrame); return; }
+    busy = false;
+    var item = queue[idx];
+    var others = shuffle(LETTERS.filter(function (x) { return x.l !== item.l; })).slice(0, 3);
+    var options = shuffle(others.concat([item]));
+    var rest = item.word.slice(1);
+    render(
+      '<h2 class="game-title">🖼️ Fill the Frame</h2>' +
+      '<p class="progress-label">Letter ' + (idx + 1) + ' of 15</p>' +
+      '<div class="frame" id="frame">' +
+        '<div class="big-emoji">' + item.emoji + '</div>' +
+        '<div class="word-line"><span class="slot" id="slot">?</span><span>' + esc(rest) + '</span></div>' +
+      '</div>' +
+      mascotHTML("Drag the missing letter into the frame!") +
+      '<div class="choices" id="choices">' +
+        options.map(function (o, i) {
+          return '<button class="choice" type="button" data-letter="' + o.l + '" style="background:' +
+            PASTELS[(idx * 4 + i) % PASTELS.length] + '">' + o.l + '</button>';
+        }).join("") +
+      '</div>');
+    speak(item.word);
+
+    var frame = document.getElementById("frame");
+    var slot = document.getElementById("slot");
+
+    function attempt(letter, el) {
+      if (busy) return;
+      if (letter === item.l) {
+        busy = true;
+        score++; setScore(score);
+        slot.textContent = item.l;
+        slot.classList.add("filled", "pop");
+        if (el) el.style.visibility = "hidden";
+        praise(frame);
+        speak(item.l + "! " + item.word + "!");
+        idx++;
+        later(round, 1400);
+      } else {
+        shakeEl(el);
+        shakeEl(frame);
+        encourage();
+      }
+    }
+
+    Array.prototype.forEach.call(app.querySelectorAll(".choice"), function (tile) {
+      var startX = 0, startY = 0, clone = null, moved = false;
+      tile.addEventListener("pointerdown", function (e) {
+        if (busy) return;
+        startX = e.clientX; startY = e.clientY; moved = false;
+        try { tile.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      tile.addEventListener("pointermove", function (e) {
+        if (busy || e.buttons === 0) return;
+        if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+          moved = true;
+          var r = tile.getBoundingClientRect();
+          clone = document.createElement("div");
+          clone.className = "drag-clone";
+          clone.textContent = tile.getAttribute("data-letter");
+          clone.style.width = r.width + "px";
+          clone.style.height = r.height + "px";
+          clone.style.fontSize = "48px";
+          clone.style.background = tile.style.background;
+          document.body.appendChild(clone);
+          tile.style.opacity = "0.35";
+        }
+        if (clone) {
+          clone.style.left = e.clientX + "px";
+          clone.style.top = e.clientY + "px";
+          var fr = frame.getBoundingClientRect();
+          var over = e.clientX >= fr.left && e.clientX <= fr.right && e.clientY >= fr.top && e.clientY <= fr.bottom;
+          frame.classList.toggle("over", over);
+        }
+      });
+      function end(e) {
+        frame.classList.remove("over");
+        tile.style.opacity = "";
+        if (clone) { clone.remove(); clone = null; }
+        if (busy) return;
+        if (!moved) { attempt(tile.getAttribute("data-letter"), tile); return; }
+        var fr = frame.getBoundingClientRect();
+        var over = e.clientX >= fr.left && e.clientX <= fr.right && e.clientY >= fr.top && e.clientY <= fr.bottom;
+        if (over) attempt(tile.getAttribute("data-letter"), tile);
+      }
+      tile.addEventListener("pointerup", end);
+      tile.addEventListener("pointercancel", function () {
+        frame.classList.remove("over");
+        tile.style.opacity = "";
+        if (clone) { clone.remove(); clone = null; }
+      });
+    });
+  }
+  round();
+}
+
+/* ---------- 2. Which Letter? ---------- */
+function startWhich() {
+  currentGame = "which";
+  var queue = shuffle(LETTERS);
+  var idx = 0, score = 0, busy = false;
+  setScore(0);
+
+  function round() {
+    if (idx >= queue.length) { completion(startWhich); return; }
+    busy = false;
+    var item = queue[idx];
+    var others = shuffle(LETTERS.filter(function (x) { return x.l !== item.l; })).slice(0, 2);
+    var options = shuffle(others.concat([item]));
+    render(
+      '<h2 class="game-title">🍎 Which Letter?</h2>' +
+      '<p class="progress-label">Letter ' + (idx + 1) + ' of 15</p>' +
+      '<div class="big-emoji pop">' + item.emoji + '</div>' +
+      '<button class="speaker" id="speakBtn" type="button" aria-label="Hear the word">🔊</button>' +
+      '<div class="word-line" id="reveal" style="font-size:clamp(22px,6vw,30px)">Which letter does it start with?</div>' +
+      mascotHTML("Tap 🔊 to hear the word!") +
+      '<div class="choices">' +
+        options.map(function (o, i) {
+          return '<button class="choice" type="button" data-letter="' + o.l + '" style="background:' +
+            PASTELS[(idx * 3 + i + 4) % PASTELS.length] + '">' + o.l + '</button>';
+        }).join("") +
+      '</div>');
+    document.getElementById("speakBtn").onclick = function () { speak(item.word); };
+    speak(item.word);
+
+    Array.prototype.forEach.call(app.querySelectorAll(".choice"), function (tile) {
+      tile.onclick = function () {
+        if (busy) return;
+        if (tile.getAttribute("data-letter") === item.l) {
+          busy = true;
+          score++; setScore(score);
+          tile.classList.add("correct", "pop");
+          document.getElementById("reveal").textContent = item.l + " is for " + item.word + "!";
+          praise(tile);
+          speak(item.l + " is for " + item.word + "!");
+          idx++;
+          later(round, 1650);
+        } else {
+          shakeEl(tile);
+          encourage();
+        }
+      };
+    });
+  }
+  round();
+}
+
+/* ---------- 3. Trace the Letter ---------- */
+function startTrace() {
+  currentGame = "trace";
+  var idx = 0;
+  setScore(0);
+
+  function round() {
+    if (idx >= LETTERS.length) { completion(startTrace); return; }
+    var item = LETTERS[idx];
+    setScore(idx);
+    render(
+      '<h2 class="game-title">✏️ Trace the Letter</h2>' +
+      '<p class="progress-label">Letter ' + (idx + 1) + ' of 15</p>' +
+      '<div style="font-family:Fredoka,sans-serif;font-size:31px;font-weight:700">' +
+        item.emoji + ' ' + item.l + ' is for ' + item.word + '</div>' +
+      '<canvas class="trace" id="traceCanvas" width="680" height="680" aria-label="Trace the letter ' + item.l + '"></canvas>' +
+      mascotHTML("Trace the dotted letter with your finger!") +
+      '<div class="row-btns">' +
+        '<button class="pill-btn blue" id="clearBtn" type="button">🧽 Clear</button>' +
+        '<button class="pill-btn green" id="nextBtn" type="button">' +
+          (idx === LETTERS.length - 1 ? "Finish 🏁" : "Next ➡") + '</button>' +
+      '</div>');
+    speak(item.l + ". " + item.l + " is for " + item.word + ".");
+
+    var canvas = document.getElementById("traceCanvas");
+    var ctx = canvas.getContext("2d");
+    var drawing = false, last = null, drew = false;
+
+    function drawGuide() {
+      ctx.clearRect(0, 0, 680, 680);
+      ctx.font = '700 520px Fredoka, "Comic Sans MS", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#efeaff";
+      ctx.fillText(item.l, 340, 356);
+      ctx.setLineDash([4, 26]);
+      ctx.lineWidth = 13;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#a79fd6";
+      ctx.strokeText(item.l, 340, 356);
+      ctx.setLineDash([]);
+      drew = false;
+    }
+    drawGuide();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      if (currentGame === "trace" && document.getElementById("traceCanvas") === canvas && !drew) drawGuide();
+    });
+
+    function pos(e) {
+      var r = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (680 / r.width),
+        y: (e.clientY - r.top) * (680 / r.height)
+      };
+    }
+    canvas.addEventListener("pointerdown", function (e) {
+      drawing = true; drew = true;
+      last = pos(e);
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      ctx.fillStyle = "#ff6b4a";
+      ctx.beginPath();
+      ctx.arc(last.x, last.y, 17, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!drawing) return;
+      var p = pos(e);
+      ctx.strokeStyle = "#ff6b4a";
+      ctx.lineWidth = 34;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(last.x, last.y);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      last = p;
+    });
+    function stop() { drawing = false; last = null; }
+    canvas.addEventListener("pointerup", stop);
+    canvas.addEventListener("pointercancel", stop);
+
+    document.getElementById("clearBtn").onclick = function () { popSound(); drawGuide(); };
+    document.getElementById("nextBtn").onclick = function () {
+      idx++;
+      if (idx >= LETTERS.length) { completion(startTrace); }
+      else { chime(); burst(canvas); round(); }
+    };
+  }
+  round();
+}
+
+/* ---------- 4. Letter Worm ---------- */
+function startWorm() {
+  currentGame = "worm";
+  var idx = 0;
+  setScore(0);
+  render(
+    '<h2 class="game-title">🐛 Letter Worm</h2>' +
+    '<p class="subtitle" style="margin-bottom:2px">Tap the letters from A to O!</p>' +
+    '<div class="worm" id="worm">' +
+      LETTERS.map(function (item, i) {
+        var row = Math.floor(i / 5);
+        var col = i % 5;
+        var displayCol = row === 1 ? 4 - col : col;
+        var offset = (displayCol % 2 === 0) ? 0 : 14;
+        return '<div class="seg" data-i="' + i + '" data-off="' + offset + '" style="background:' + PASTELS[i] +
+          ';grid-row:' + (row + 1) + ';grid-column:' + (displayCol + 1) +
+          ';transform:translateY(' + offset + 'px)">' +
+          (i === 0 ? '<span class="face">🐛</span>' : "") + item.l + '</div>';
+      }).join("") +
+    '</div>' +
+    mascotHTML("Start with the glowing letter!") +
+    '<div class="keys" id="keys">' +
+      LETTERS.map(function (item) {
+        return '<button class="key" type="button" data-letter="' + item.l + '">' + item.l + '</button>';
+      }).join("") +
+    '</div>' +
+    '<p class="hint">You can also type on a keyboard! ⌨️</p>');
+
+  var segs = app.querySelectorAll(".seg");
+  var keys = app.querySelectorAll(".key");
+
+  function paint() {
+    Array.prototype.forEach.call(segs, function (seg) {
+      var i = parseInt(seg.getAttribute("data-i"), 10);
+      seg.classList.toggle("done", i < idx);
+      seg.classList.toggle("current", i === idx);
+      seg.style.transform = i === idx
+        ? "translateY(" + seg.getAttribute("data-off") + "px) scale(1.16)"
+        : "translateY(" + seg.getAttribute("data-off") + "px)";
+    });
+    setScore(idx);
+  }
+  paint();
+  speak("A");
+
+  function press(letter, keyEl) {
+    if (idx >= LETTERS.length) return;
+    if (letter === LETTERS[idx].l) {
+      if (keyEl) keyEl.classList.add("used");
+      var segEl = null;
+      Array.prototype.forEach.call(segs, function (s) {
+        if (parseInt(s.getAttribute("data-i"), 10) === idx) segEl = s;
+      });
+      idx++;
+      paint();
+      if (segEl) burst(segEl);
+      tone(440 + idx * 36, 0, .2, "triangle", .1);
+      if (idx >= LETTERS.length) {
+        mascotSay("The worm ate all the letters! 🎉");
+        later(function () { completion(startWorm); }, 650);
+      } else {
+        mascotSay(PRAISE[praiseIdx++ % PRAISE.length] + " Next: " + LETTERS[idx].l);
+        speak(LETTERS[idx].l);
+      }
+    } else if (keyEl) {
+      shakeEl(keyEl);
+      encourage();
+    }
+  }
+  Array.prototype.forEach.call(keys, function (key) {
+    key.onclick = function () { press(key.getAttribute("data-letter"), key); };
+  });
+  document.onkeydown = function (e) {
+    if (currentGame !== "worm") { document.onkeydown = null; return; }
+    var letter = (e.key || "").toUpperCase();
+    if (/^[A-O]$/.test(letter)) {
+      var keyEl = null;
+      Array.prototype.forEach.call(keys, function (k) {
+        if (k.getAttribute("data-letter") === letter) keyEl = k;
+      });
+      press(letter, keyEl);
+    }
+  };
+}
+
+/* ---------- 5. Listen and Tap ---------- */
+function startListen() {
+  currentGame = "listen";
+  var ORDER = ["F","A","K","C","O","J","E","M","B","I","N","D","L","G","H"];
+  var queue = shuffle(LETTERS.map(function (x) { return x.l; }));
+  var idx = 0, score = 0, busy = false;
+  setScore(0);
+  render(
+    '<h2 class="game-title">👂 Listen and Tap</h2>' +
+    '<p class="progress-label">Listen… then tap the letter!</p>' +
+    '<button class="speaker pulse" id="speakBtn" type="button" aria-label="Hear the letter again">🔊</button>' +
+    '<div class="grid5" id="listenGrid">' +
+      ORDER.map(function (letter, i) {
+        return '<button class="tile" type="button" data-letter="' + letter + '" style="background:' +
+          PASTELS[i] + '">' + letter + '</button>';
+      }).join("") +
+    '</div>' +
+    mascotHTML("Tap 🔊 if you want to hear it again!"));
+
+  function target() { return queue[idx]; }
+  document.getElementById("speakBtn").onclick = function () {
+    if (idx < queue.length) speak(target());
+  };
+  speak(target());
+
+  Array.prototype.forEach.call(app.querySelectorAll(".tile"), function (tile) {
+    tile.onclick = function () {
+      if (busy || idx >= queue.length) return;
+      if (tile.getAttribute("data-letter") === target()) {
+        busy = true;
+        tile.classList.add("pop");
+        tile.style.background = "linear-gradient(180deg,#8bf0ae,#2fbf71)";
+        score++; setScore(score);
+        praise(tile);
+        idx++;
+        later(function () {
+          tile.classList.add("gone");
+          busy = false;
+          if (idx >= queue.length) completion(startListen);
+          else speak(target());
+        }, 560);
+      } else {
+        shakeEl(tile);
+        encourage();
+      }
+    };
+  });
+}
+
+showHome();
+</script>
+</body>
+</html>
