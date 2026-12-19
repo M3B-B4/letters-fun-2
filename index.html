@@ -6,9 +6,16 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>Letters Fun A–O — Version 2</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#5b3df0" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Letter Fun 2" />
+<meta name="description" content="Letter Fun 2 — learn the English letters A to O with five fun games. Works offline!" />
+<!-- Web app manifest (inline). When published with a real manifest.json next to
+     index.html, point this href at ./manifest.json instead. -->
+<link rel="manifest" href='data:application/manifest+json,{"name":"Letter Fun 2","short_name":"Letter Fun 2","start_url":".","scope":".","display":"standalone","background_color":"%235b3df0","theme_color":"%235b3df0","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Crect width=%27512%27 height=%27512%27 rx=%27110%27 fill=%27%235b3df0%27/%3E%3Ctext x=%2750%25%27 y=%2754%25%27 font-size=%27300%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 fill=%27%23ffb703%27 text-anchor=%27middle%27 dominant-baseline=%27middle%27%3EA%3C/text%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml","purpose":"any"}]}' />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%235b3df0'/%3E%3Ctext x='50%25' y='54%25' font-size='300' font-family='Arial Black,Arial' font-weight='900' fill='%23ffb703' text-anchor='middle' dominant-baseline='middle'%3EA%3C/text%3E%3C/svg%3E" />
 <style>
   :root{
     --ink:#23204a; --muted:#6b6890; --coral:#ff6b4a; --amber:#ffb703;
@@ -20,7 +27,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
-    font-family:"Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);
+    font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);
     min-height:100dvh;overflow-x:hidden;
     background:
       radial-gradient(900px 520px at 85% -10%, rgba(255,183,3,.55), transparent 60%),
@@ -36,7 +43,7 @@
   /* floating background letters */
   .bg-letters{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
   .bg-letters span{
-    position:absolute;font-family:"Fredoka",sans-serif;font-weight:700;color:#fff;
+    position:absolute;font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;color:#fff;
     opacity:.14;line-height:1;animation:drift 9s ease-in-out infinite alternate;
     text-shadow:0 6px 24px rgba(0,0,0,.25);
   }
@@ -66,7 +73,7 @@
   .progress-fill{height:100%;width:0%;border-radius:999px;
     background:linear-gradient(90deg,var(--amber),#ff8a3d,var(--pink));
     transition:width .55s cubic-bezier(.34,1.4,.64,1)}
-  .score{color:#fff;font-family:"Fredoka",sans-serif;font-weight:700;font-size:20px;
+  .score{color:#fff;font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;font-size:20px;
     text-shadow:0 2px 8px rgba(20,14,70,.5);white-space:nowrap}
 
   /* main glass card */
@@ -78,16 +85,16 @@
   .card.enter{animation:screenIn .45s cubic-bezier(.22,1.2,.36,1)}
   @keyframes screenIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
 
-  h1.title{font-family:"Fredoka",sans-serif;font-size:clamp(46px,12vw,74px);margin:4px 0 2px;
+  h1.title{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(46px,12vw,74px);margin:4px 0 2px;
     font-weight:700;letter-spacing:1px;line-height:1.02}
   h1.title span{display:inline-block;animation:letterBob 2.6s ease-in-out infinite}
   @keyframes letterBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
   .subtitle{font-size:clamp(18px,5vw,22px);font-weight:800;margin:6px 0 20px;color:var(--muted)}
   .version-badge{display:inline-block;margin:10px auto 2px;padding:7px 20px;border-radius:999px;
     border:3px solid rgba(35,32,74,.9);background:linear-gradient(135deg,var(--amber),var(--coral));
-    color:#fff;font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;letter-spacing:2px;
+    color:#fff;font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;font-size:19px;letter-spacing:2px;
     box-shadow:0 4px 0 rgba(35,32,74,.9);transform:rotate(-2deg);text-shadow:0 1px 3px rgba(35,32,74,.35)}
-  h2.game-title{font-family:"Fredoka",sans-serif;font-size:clamp(27px,7vw,38px);margin:0 0 4px;font-weight:700}
+  h2.game-title{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(27px,7vw,38px);margin:0 0 4px;font-weight:700}
   .progress-label{font-size:16px;font-weight:900;color:var(--muted);margin:2px 0 8px;
     letter-spacing:.4px;text-transform:uppercase}
 
@@ -106,7 +113,7 @@
   .hero-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;max-width:470px;margin:18px auto 6px}
   .hero-tile{aspect-ratio:1;border-radius:16px;border:3px solid rgba(35,32,74,.85);
     display:flex;align-items:center;justify-content:center;user-select:none;
-    font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(22px,6.5vw,34px);
+    font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;font-size:clamp(22px,6.5vw,34px);
     box-shadow:0 5px 0 rgba(35,32,74,.85);transition:transform .15s}
   button.hero-tile{padding:0}
   button.hero-tile:hover{transform:translateY(-4px) rotate(-2deg)}
@@ -117,7 +124,7 @@
     display:block;width:100%;max-width:470px;margin:20px auto 4px;border:3px solid rgba(35,32,74,.9);
     border-radius:24px;padding:18px 16px;color:#fff;
     background:linear-gradient(135deg,var(--coral),var(--pink));
-    font-family:"Fredoka",sans-serif;font-size:clamp(24px,6.5vw,31px);font-weight:700;letter-spacing:.5px;
+    font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(24px,6.5vw,31px);font-weight:700;letter-spacing:.5px;
     box-shadow:var(--btn-shadow),0 16px 30px -10px rgba(239,71,111,.65);
     transition:transform .12s,box-shadow .12s,filter .15s;
   }
@@ -135,7 +142,7 @@
   .game-card:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(35,32,74,.9)}
   .game-card .icon{flex:0 0 auto;width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.75);
     border:2.5px solid rgba(35,32,74,.25);display:flex;align-items:center;justify-content:center;font-size:34px}
-  .game-card .name{font-family:"Fredoka",sans-serif;font-size:clamp(21px,5.6vw,26px);font-weight:700;line-height:1.1}
+  .game-card .name{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(21px,5.6vw,26px);font-weight:700;line-height:1.1}
   .game-card .desc{font-size:15.5px;font-weight:800;color:rgba(35,32,74,.68);margin-top:3px;line-height:1.3}
   .game-card .go{margin-left:auto;flex:0 0 auto;width:40px;height:40px;border-radius:50%;
     background:rgba(255,255,255,.8);border:2.5px solid rgba(35,32,74,.35);
@@ -156,7 +163,7 @@
   .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:520px;margin:0 auto}
   .tile{
     border:3px solid rgba(35,32,74,.9);border-radius:18px;aspect-ratio:1;
-    font-family:"Fredoka",sans-serif;font-size:clamp(26px,8vw,40px);font-weight:700;
+    font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(26px,8vw,40px);font-weight:700;
     display:flex;align-items:center;justify-content:center;min-height:56px;user-select:none;
     box-shadow:0 5px 0 rgba(35,32,74,.9);transition:transform .13s,box-shadow .13s,filter .13s;
   }
@@ -167,7 +174,7 @@
   .choices{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:20px}
   .choice{
     width:96px;height:96px;border:3.5px solid rgba(35,32,74,.9);border-radius:22px;
-    font-family:"Fredoka",sans-serif;font-size:48px;font-weight:700;
+    font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:48px;font-weight:700;
     box-shadow:0 6px 0 rgba(35,32,74,.9);user-select:none;touch-action:none;
     transition:transform .13s,box-shadow .13s,filter .13s;
   }
@@ -176,7 +183,7 @@
   .choice.correct{background:linear-gradient(180deg,#8bf0ae,#2fbf71)!important;color:#fff}
 
   .big-emoji{font-size:clamp(88px,25vw,132px);line-height:1.15;filter:drop-shadow(0 10px 16px rgba(35,32,74,.22))}
-  .word-line{font-family:"Fredoka",sans-serif;font-size:clamp(29px,8vw,42px);font-weight:700;
+  .word-line{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(29px,8vw,42px);font-weight:700;
     letter-spacing:1.5px;min-height:54px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px}
   .frame{
     border:4px dashed var(--coral);border-radius:26px;
@@ -205,7 +212,7 @@
   .row-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
   .pill-btn{
     border:3px solid rgba(35,32,74,.9);border-radius:999px;padding:12px 30px;
-    font-family:"Fredoka",sans-serif;font-size:21px;font-weight:700;
+    font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:21px;font-weight:700;
     box-shadow:0 5px 0 rgba(35,32,74,.9);min-height:56px;background:#fff;
     transition:transform .12s,box-shadow .12s,filter .15s;
   }
@@ -218,7 +225,7 @@
   .worm .seg{
     width:min(15.5vw,76px);height:min(15.5vw,76px);margin:0 auto;
     border:3.5px solid rgba(35,32,74,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:"Fredoka",sans-serif;font-size:clamp(22px,6.5vw,33px);font-weight:700;position:relative;
+    font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(22px,6.5vw,33px);font-weight:700;position:relative;
     box-shadow:0 4px 0 rgba(35,32,74,.85);transition:opacity .3s,background .3s;
   }
   .worm .seg.current{background:linear-gradient(180deg,#ffe066,var(--amber))!important;
@@ -228,7 +235,7 @@
   .keys{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:24px;max-width:520px;margin-left:auto;margin-right:auto}
   .key{
     border:3px solid rgba(35,32,74,.9);border-radius:15px;background:#fff;min-height:58px;
-    font-family:"Fredoka",sans-serif;font-size:26px;font-weight:700;
+    font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:26px;font-weight:700;
     box-shadow:0 4px 0 rgba(35,32,74,.9);user-select:none;transition:transform .12s,box-shadow .12s,opacity .25s;
   }
   .key:hover{transform:translateY(-2px)}
@@ -236,12 +243,12 @@
   .key.used{opacity:.25;box-shadow:none;pointer-events:none}
 
   .done-emoji{font-size:clamp(70px,19vw,100px);line-height:1.2}
-  .done-title{font-family:"Fredoka",sans-serif;font-size:clamp(36px,10vw,54px);font-weight:700;margin:6px 0}
+  .done-title{font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:clamp(36px,10vw,54px);font-weight:700;margin:6px 0}
   .stars-row{font-size:34px;letter-spacing:6px;margin:4px 0 2px}
 
   .drag-clone{
     position:fixed;z-index:50;pointer-events:none;display:flex;align-items:center;justify-content:center;
-    border:3.5px solid rgba(35,32,74,.9);border-radius:22px;font-family:"Fredoka",sans-serif;font-weight:700;
+    border:3.5px solid rgba(35,32,74,.9);border-radius:22px;font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:700;
     transform:translate(-50%,-58%) scale(1.1) rotate(-3deg);
     box-shadow:0 18px 30px rgba(20,14,70,.35);
   }
@@ -260,6 +267,21 @@
   .confetti i{position:absolute;top:-44px;font-style:normal;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(112dvh) rotate(340deg)}}
 
+  .offline-badge{position:fixed;left:50%;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,90px);z-index:60;background:#23204a;color:#fff;font-weight:900;font-size:15.5px;
+    padding:11px 20px;border-radius:999px;border:2.5px solid rgba(255,255,255,.7);
+    box-shadow:0 12px 28px rgba(20,14,70,.45);transition:transform .4s cubic-bezier(.34,1.4,.64,1);
+    pointer-events:none;white-space:nowrap;max-width:94vw}
+  .offline-badge.show{transform:translate(-50%,0)}
+  .offline-badge.online{background:#1d7a44}
+  .install-hint{max-width:470px;margin:18px auto 2px;background:#f3efff;border:2.5px dashed #b7a6ff;
+    border-radius:20px;padding:14px 16px;font-weight:800;color:var(--ink);font-size:15.5px;line-height:1.45}
+  .install-hint .steps{color:var(--muted);font-size:14.5px;margin-top:4px}
+  .install-btn{margin-top:10px;border:3px solid rgba(35,32,74,.9);border-radius:999px;padding:11px 26px;
+    font-size:18px;font-weight:900;background:linear-gradient(180deg,#ffe066,var(--amber));color:var(--ink);
+    box-shadow:0 5px 0 rgba(35,32,74,.9);min-height:52px}
+  .install-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(35,32,74,.9)}
+  @media (prefers-reduced-motion:reduce){.offline-badge{transition:none}}
   @media (max-width:420px){
     .card{padding:22px 14px 26px;border-radius:28px}
     .choice{width:84px;height:84px;font-size:42px}
@@ -292,6 +314,7 @@
   <span style="left:78%;top:56%;font-size:52px;animation-delay:-4.5s">J</span>
 </div>
 
+<div class="offline-badge" id="offlineBadge" role="status" aria-live="polite">📴 You're offline — the games still work!</div>
 <div class="wrap">
   <div class="topbar">
     <button class="pill hidden" id="backBtn" type="button">⬅ Games</button>
@@ -543,7 +566,11 @@ function showHome() {
       }).join("") +
     '</div>' +
     '<p class="hero-note">👆 Tap a letter to hear it!</p>' +
-    '<button class="cta" id="playBtn" type="button">🎮 Play the games!</button>');
+    '<button class="cta" id="playBtn" type="button">🎮 Play the games!</button>' +
+    '<div class="install-hint">📴 <b>Works offline!</b> No internet needed to play — every game runs right on your device. Add Letter Fun 2 to your home screen from its website so it opens offline too.' +
+      '<div class="steps">On Android/Chrome: tap <b>⋮ → Add to Home screen</b>. On iPhone/iPad: tap <b>Share ⬆ → Add to Home Screen</b>.</div>' +
+      '<button class="install-btn hidden" id="installBtn" type="button">⬇ Install Letter Fun 2</button>' +
+    '</div>');
   Array.prototype.forEach.call(app.querySelectorAll(".hero-tile"), function (tile) {
     tile.onclick = function () {
       var item = LETTERS.filter(function (x) { return x.l === tile.getAttribute("data-letter"); })[0];
@@ -554,6 +581,16 @@ function showHome() {
     };
   });
   document.getElementById("playBtn").onclick = function () { popSound(); showMenu(); };
+  var installBtn = document.getElementById("installBtn");
+  if (deferredInstallPrompt) installBtn.classList.remove("hidden");
+  installBtn.onclick = function () {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt["prompt"](); /* show the browser install dialog */
+    deferredInstallPrompt.userChoice.then(function () {
+      deferredInstallPrompt = null;
+      installBtn.classList.add("hidden");
+    });
+  };
 }
 
 var GAMES = [
@@ -756,7 +793,7 @@ function startTrace() {
     render(
       '<h2 class="game-title">✏️ Trace the Letter</h2>' +
       '<p class="progress-label">Letter ' + (idx + 1) + ' of 15</p>' +
-      '<div style="font-family:Fredoka,sans-serif;font-size:31px;font-weight:700">' +
+      '<div style="font-family:"Comic Sans MS","Chalkboard SE","Segoe UI Rounded",system-ui,sans-serif;font-size:31px;font-weight:700">' +
         item.emoji + ' ' + item.l + ' is for ' + item.word + '</div>' +
       '<canvas class="trace" id="traceCanvas" width="680" height="680" aria-label="Trace the letter ' + item.l + '"></canvas>' +
       mascotHTML("Trace the dotted letter with your finger!") +
@@ -773,7 +810,7 @@ function startTrace() {
 
     function drawGuide() {
       ctx.clearRect(0, 0, 680, 680);
-      ctx.font = '700 520px Fredoka, "Comic Sans MS", sans-serif';
+      ctx.font = '700 520px "Comic Sans MS", "Chalkboard SE", "Arial Rounded MT Bold", sans-serif';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#efeaff";
@@ -965,6 +1002,77 @@ function startListen() {
         encourage();
       }
     };
+  });
+}
+
+/* ---------- offline support ---------- */
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  var b = document.getElementById("installBtn");
+  if (b) b.classList.remove("hidden");
+});
+window.addEventListener("appinstalled", function () {
+  deferredInstallPrompt = null;
+  var b = document.getElementById("installBtn");
+  if (b) b.classList.add("hidden");
+});
+var offlineBadge = document.getElementById("offlineBadge");
+var badgeTimer = null;
+function showBadge(text, isOnline, sticky) {
+  offlineBadge.textContent = text;
+  offlineBadge.classList.toggle("online", !!isOnline);
+  offlineBadge.classList.add("show");
+  clearTimeout(badgeTimer);
+  if (!sticky) badgeTimer = setTimeout(function () {
+    offlineBadge.classList.remove("show");
+  }, 3600);
+}
+function updateOnlineStatus(announce) {
+  if (navigator.onLine) {
+    if (announce) showBadge("🌐 Back online!", true, false);
+    else offlineBadge.classList.remove("show");
+  } else {
+    showBadge("📴 You're offline — the games still work!", false, true);
+  }
+}
+window.addEventListener("online", function () { updateOnlineStatus(true); });
+window.addEventListener("offline", function () { updateOnlineStatus(true); });
+updateOnlineStatus(false);
+
+/* Service worker: when this page is published with a sw.js file next to
+   index.html (e.g. on GitHub Pages), it caches the page so it opens offline.
+   If sw.js is absent (single-file use), registration fails silently and the
+   game still runs from the saved file itself. A matching sw.js is:
+     var CACHE = "letter-fun-2-v1";
+     self.addEventListener("install", function (e) {
+       e.waitUntil(caches.open(CACHE).then(function (c) {
+         return c.addAll(["./", "./index.html"]);
+       }).then(function () { return self.skipWaiting(); }));
+     });
+     self.addEventListener("activate", function (e) {
+       e.waitUntil(caches.keys().then(function (keys) {
+         return Promise.all(keys.map(function (k) {
+           return k === CACHE ? null : caches.delete(k);
+         }));
+       }).then(function () { return self.clients.claim(); }));
+     });
+     self.addEventListener("fetch", function (e) {
+       e.respondWith(caches.match(e.request).then(function (hit) {
+         return hit || fetch(e.request).then(function (res) {
+           var copy = res.clone();
+           caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+           return res;
+         }).catch(function () { return caches.match("./index.html"); });
+       }));
+     });
+*/
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js").catch(function () {
+      /* no sw.js published alongside — single-file mode, nothing to do */
+    });
   });
 }
 
